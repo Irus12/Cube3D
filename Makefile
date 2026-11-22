@@ -1,5 +1,5 @@
-NAME		= cub3D
-TEST		= cub3D_parsing
+NAME		= cube3D
+TEST		= cube3D_parsing
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -g
@@ -23,7 +23,8 @@ PARSING		= src/parsing/check_input.c \
 			  src/libx/init_mlx.c \
 			  src/libx/mock_start_game.c
 
-SRCS		= src/parsing_main.c $(PARSING)
+PROTOTYPE	=  $(shell find src -name '*.c') main.c
+SRCS		=  src/main_parse.c $(PROTOTYPE) #$(PARSING)
 OBJ_DIR		= obj
 OBJS		= $(SRCS:%.c=$(OBJ_DIR)/%.o)
 

@@ -1,17 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_main.c                                     :+:      :+:    :+:   */
+/*   main_parse.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: romeo <romeo@student.42.fr>                +#+  +:+       +#+        */
+/*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 16:50:09 by romeo             #+#    #+#             */
-/*   Updated: 2026/11/11 17:18:15 by romeo            ###   ########.fr       */
+/*   Updated: 2026/11/18 15:55:12 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cube.h"
 
+/*
 int	main(int argc, char **argv)
 {
 	t_data	data;
@@ -31,3 +32,4 @@ int	main(int argc, char **argv)
 	free_all(&data);
 	return (EXIT_SUCCESS);
 }
+	*/

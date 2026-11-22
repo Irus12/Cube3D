@@ -1,78 +1,105 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   user_control.c                                     :+:      :+:    :+:   */
+/*   player_mouvement.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 20:06:45 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/09 18:34:34 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/11/19 21:01:01 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <include/cube.h>
 
-void collision_check()
-{
-	
-}
 /**
- * @brief make as such that the movement controls are relative to the player
- * and not the not relative to the window frame
+ * @brief check if the player can go through this position or not
+ * (TODO only does wall but mayber later closed doors and entity etc..)
  * 
- * 
- * @param player 
- * @param keycode 
+ * @param pos 
+ * @param map 
+ * @return int 
  */
-static void mouvement_handler(t_player *player, int keycode)
+int collision_check(t_point pos, t_map *map)
+{
+	return (pos_is_wall(pos, map));
+}
+
+int collision_test(t_point pos)
+{
+	char	*rows[] = {
+	"111111",
+	"100001",
+	"100001",
+	"100001",
+	"111111",
+	NULL
+};
+	t_point		cell;
+	int			x;
+	int			y;
+
+	cell = ingame_to_map_position(pos);
+	x = (int)cell.x;
+	y = (int)cell.y;
+	return (rows[y][x] == '1');
+}
+
+double get_shift(t_key keys)
 {
 	double	angle_shift;
 
 	angle_shift = 0;
-	if (keycode == KEY_S)
-		angle_shift =  -M_PI;
-	else if (keycode == KEY_A)
-		angle_shift = -M_PI * 0.5;
-	else if (keycode == KEY_D)
-		angle_shift = +M_PI * 0.5;
+	if(keys.key_w && keys.key_a)
+		angle_shift += -M_PI * 0.25;
+	else if(keys.key_w && keys.key_d)
+		angle_shift += +M_PI * 0.25;
+	else if(keys.key_s && keys.key_a)
+		angle_shift += -M_PI * 0.75;
+	else if(keys.key_s && keys.key_d)
+		angle_shift += M_PI * 0.75;
+	else if (keys.key_s)
+		angle_shift +=  -M_PI;
+	else if (keys.key_a)
+		angle_shift += -M_PI * 0.5;
+	else if (keys.key_d)
+		angle_shift += +M_PI * 0.5;
+		
+	return angle_shift;
+}
+/**
+ * @brief make as such that the movement controls are relative to the player
+ * and not relative to the window frame
+ * 
+ * We apply a angle shift to assure the movement is relative to the player,
+ * for example if we press A, we take the player's angle and substract -90 degrees to it
+ * 
+ * @param player 
+ * @param keycode 
+ */
+//TODO ADDITON DE VECTEUR ET PLUSIEURS TOUCHES EN MEME TEMPS
+void player_mouvement_handler(t_game *gamestate)
+{
+	double	angle_shift;
+	t_key keys = gamestate->keys;
+	t_player *player = &gamestate->player;
 
+	angle_shift = 0;
+
+	angle_shift = get_shift(keys);
+
+	if (keys.key_left_arrow)
+		gamestate->player.angle -= gamestate->player.rot_speed;
+	else if (keys.key_right_arrow)
+		gamestate->player.angle += gamestate->player.rot_speed;
+	
+	if (angle_shift == 0 && keys.key_w == 0)
+		return ;
 	double dx = (player->position.x + (player->speed * cos(player->angle + angle_shift)));
 	double dy = (player->position.y + (player->speed * sin(player->angle + angle_shift)));
 
-	//collision_check()
-	player->position = new_point(dx, dy);
-}
-
-/*
-	speed and coordinat attribute inside of player
-
-	faire un truc plus ergonomique en mode si c'est une key binded on lance
-
-	après la reforme ca recoit juset une t_keys juste ca change rien faudra juste rename player_mouvement et player_rotation et les mettres dans player_action
-*/
-int	key_press(int keycode, t_data *data)
-{
-	if (keycode == KEY_ESC)
-		close_window(data);
-	else if (keycode == KEY_W)
-		mouvement_handler(data->player, keycode);
-	else if (keycode == KEY_S)
-		mouvement_handler(data->player, keycode);
-	else if (keycode == KEY_A)
-		mouvement_handler(data->player, keycode);
-	else if (keycode == KEY_D)
-		mouvement_handler(data->player, keycode);
-	if (keycode == KEY_L)
-		data->player->angle -= data->player->rot_speed;
-	else if (keycode == KEY_R)
-		data->player->angle += data->player->rot_speed;
-/*	if (data->player->position.x < 0)
-		data->player->position.x = 0;
-	if (data->player->position.x >= WIDTH)
-		data->player->position.x = WIDTH - 1;
-	if (data->player->position.y < 0)
-		data->player->position.y = 0;
-	if (data->player->position.y >= HEIGHT)
-		data->player->position.y = HEIGHT - 1; */
-	return (0);
+	//if (collision_check(new_point(dx, dy), &gamestate->map) == 0)
+	//	gamestate->player.position = new_point(dx, dy);
+	if (collision_test(new_point(dx,dy)) == 0 )
+		gamestate->player.position = new_point(dx, dy);
 }

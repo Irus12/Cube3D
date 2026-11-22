@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:22:06 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/12 16:01:43 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/11/22 04:23:53 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,18 @@
 # include <minilibx-linux/mlx.h>
 # include "libft_merged/include/libft.h"
 
-# define WIDTH		800
-# define HEIGHT		600
+# define WIDTH		1000
+# define HEIGHT		750
 
 #define KEY_ESC	65307
 #define KEY_W	119
 #define KEY_A	97
 #define KEY_S	115
 #define KEY_D	100
-#define KEY_L	65361
-#define KEY_R	65363
+#define KEY_LEFT_ARR	65361
+#define KEY_RIGHT_ARR	65363
 
-#define TILE_TO_MAP_FACTOR 0.01
+#define WORLD_TO_MAP_FACTOR 0.01
 
 # define NORTH	0
 # define SOUTH	1
@@ -44,6 +44,9 @@
 # define SOUTH		1
 # define WEST		2
 # define EAST		3
+
+# define RAYS_NBR	90
+# define VERTICAL_LINE	300
 
 typedef struct s_point
 {
@@ -122,6 +125,7 @@ typedef struct s_game
 {
 	t_map		map;
 	t_player	player;
+	t_key		keys;
 }	t_game;
 
 /**
@@ -140,26 +144,49 @@ typedef struct s_data
 	t_game	*game;
 }	t_data;
 
+typedef struct s_ray
+{
+	t_point	hit;
+	int		side;
+	double	length;
+	double	wall_pos;
+}	t_ray;
+
 /* PLAYER */
 void	player_init(t_player *player);
-void	player_move(t_player *player, t_key keys);
-void	recalulate_dir(t_player *player);
-void	update_player(t_data *data);
+void	player_mouvement_handler(t_game *gamestate);
+void	player_recalulate_dir(t_player *player);
+void	update_player(t_game *gamestate);
 
 /* INPUT*/
-int		key_press(int keycode, t_data *data);
+int		key_press(int keycode, t_key *keys);
+int		key_release(int keycode, t_key *keys);
+
 
 /* RENDERING */
 void	draw_line(t_data *data, t_point start, t_point end);
 void	draw_circle(t_data *data, t_point center, int radius, int color);
 void	render_player(t_data *data);
+int		rendering_all(t_data *data);
 
 /* MATH */
 double	absv(double i);
 t_point	new_point(double x, double y);
+t_point	ingame_to_map_position(t_point point);
+
+/* WORLD */
+char	map_zone_check(t_point point, t_map *map);
+int		pos_is_wall(t_point point, t_map *map);
 
 /* MINILIBX */
 int		close_window(t_data *d);
+
+/* GAME */
+void	game_launch(t_data data);
+void	update_gamestate(t_data *data);
+int		game_loop(t_data *data);
+void	game_launch(t_data data);
+
 
 //Romeo
 /* PARSING */

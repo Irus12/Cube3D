@@ -16,3 +16,6 @@ key_press et release
 merge
 lien parsing et gameplay
 collisions
+
+
+https://youtu.be/NbSee-XM7WA?si=x6uBFGAhIfLBBYbU
