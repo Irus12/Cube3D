@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:22:06 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/22 04:23:53 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:45:01 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,8 @@
 #define KEY_LEFT_ARR	65361
 #define KEY_RIGHT_ARR	65363
 
-#define WORLD_TO_MAP_FACTOR 0.01
-
-# define NORTH	0
-# define SOUTH	1
-# define WEST	2
-# define EAST	3
+# define MAP_TO_WORLD_FACTOR	100.0
+# define WORLD_TO_MAP_FACTOR	(1.0 / MAP_TO_WORLD_FACTOR)
 
 # define NORTH		0
 # define SOUTH		1
@@ -152,6 +148,20 @@ typedef struct s_ray
 	double	wall_pos;
 }	t_ray;
 
+typedef struct s_dda
+{
+	t_point	ray_dir;
+	t_point	delta_dist;
+	t_point	side_dist;	
+	int		map_x;
+	int		map_y;
+	int		step_x;
+	int		step_y;
+}	t_dda;
+
+/* TODO REMOVE */
+int collision_test(t_point pos);
+
 /* PLAYER */
 void	player_init(t_player *player);
 void	player_mouvement_handler(t_game *gamestate);
@@ -173,6 +183,12 @@ int		rendering_all(t_data *data);
 double	absv(double i);
 t_point	new_point(double x, double y);
 t_point	ingame_to_map_position(t_point point);
+
+/* RAYCASTING */
+t_point	hit_wall_pos(t_point p1, t_point p2);
+t_ray	build_ray(t_dda dda, t_point player_pos, int side);
+t_ray	dda(t_point pos, t_point ray_dir, char **map);
+
 
 /* WORLD */
 char	map_zone_check(t_point point, t_map *map);

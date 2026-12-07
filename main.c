@@ -4,23 +4,6 @@
 	TEMPORARY MAIN USED TO TEST 
 */
 
-/*
-	MLX ne fonctionne pas comme ca, tout se fait dans une loop
-	mlx_loop_hook qui a sa propre boucle 
-
-int	game(t_data *data)
-{
-	ft_bzero(data->addr, HEIGHT * data->line_length); // on reset sinon on garde les ancienne frame affiché
-	draw_circle(data, data->player->position, 6, 0xFFFFFF);
-	draw_line(data, data->player->position, data->player->direction);
-	draw_circle(data, data->player->direction, 3, 0xFF0000);
-	recalulate_dir(data->player);
-
-	mlx_put_image_to_window(data->mlx, data->win, data->data, 0, 0);
-	return (0);
-}
-*/
-
 int	rendering_all(t_data *data)
 {
 	ft_bzero(data->addr, HEIGHT * data->line_length); // on reset sinon on garde les ancienne frame affiché
@@ -34,6 +17,7 @@ int	rendering_all(t_data *data)
 void	update_gamestate(t_data *data)
 {
 	update_player(data->game);
+	//update_rays();
 	//update_door();
 	//update_item();
 }

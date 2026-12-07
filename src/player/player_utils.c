@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 13:19:21 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/20 01:15:04 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:55:59 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,16 +22,17 @@ void	player_init(t_player *player) //recast en int les position dans render
 	player->position = new_point(300, 300);
 	player->direction = new_point(50, 50);
 	player->angle = 0;
-	player->rot_speed = 0.01;
-	player->speed = 1;
+	player->rot_speed = 0.02;
+	player->speed = 2;
 }
 
 void	player_recalulate_dir(t_player *player)
 {
 	//printf("%f\n", player->angle);
 
-	double r = 100;
-
+	double r;
+	
+	r = 100;
 	if (absv(player->angle) >= 2 * M_PI)
 	{
 		if (player->angle >= 0)

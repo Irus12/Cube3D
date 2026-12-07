@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 20:06:45 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/19 21:01:01 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/11/23 15:53:57 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int collision_test(t_point pos)
 	char	*rows[] = {
 	"111111",
 	"100001",
-	"100001",
+	"101001",
 	"100001",
 	"111111",
 	NULL
@@ -40,8 +40,12 @@ int collision_test(t_point pos)
 	int			y;
 
 	cell = ingame_to_map_position(pos);
+	if (cell.x < 0 || cell.y < 0)
+		return (1);
 	x = (int)cell.x;
 	y = (int)cell.y;
+	if (y >= 5 || x >= (int)ft_strlen(rows[y]))
+		return (1);
 	return (rows[y][x] == '1');
 }
 
