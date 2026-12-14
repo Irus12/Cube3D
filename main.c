@@ -8,7 +8,8 @@ int	rendering_all(t_data *data)
 {
 	ft_bzero(data->addr, HEIGHT * data->line_length); // on reset sinon on garde les ancienne frame affiché
 	//render_world(data);
-	render_player(data);
+	raycasting(data->game, data);
+	//render_player(data);
 	//render_minimap(data);
 	mlx_put_image_to_window(data->mlx, data->win, data->img, 0, 0);
 	return (0);

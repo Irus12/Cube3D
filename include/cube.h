@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:22:06 by nschilli          #+#    #+#             */
-/*   Updated: 2026/12/07 18:45:01 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:44:37 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,11 +152,10 @@ typedef struct s_dda
 {
 	t_point	ray_dir;
 	t_point	delta_dist;
-	t_point	side_dist;	
+	t_point	side_dist;
+	t_point	step;
 	int		map_x;
 	int		map_y;
-	int		step_x;
-	int		step_y;
 }	t_dda;
 
 /* TODO REMOVE */
@@ -174,7 +173,7 @@ int		key_release(int keycode, t_key *keys);
 
 
 /* RENDERING */
-void	draw_line(t_data *data, t_point start, t_point end);
+void	draw_line(t_data *data, t_point start, t_point end, int color);
 void	draw_circle(t_data *data, t_point center, int radius, int color);
 void	render_player(t_data *data);
 int		rendering_all(t_data *data);
@@ -183,12 +182,18 @@ int		rendering_all(t_data *data);
 double	absv(double i);
 t_point	new_point(double x, double y);
 t_point	ingame_to_map_position(t_point point);
+t_point	to_engine_scale(t_point p);
+t_point	to_map_scale(t_point p);
+t_point	pts_floor(t_point p);
+
+
 
 /* RAYCASTING */
 t_point	hit_wall_pos(t_point p1, t_point p2);
 t_ray	build_ray(t_dda dda, t_point player_pos, int side);
 t_ray	dda(t_point pos, t_point ray_dir, char **map);
 
+int		raycasting(t_game *gamestate, t_data *data);
 
 /* WORLD */
 char	map_zone_check(t_point point, t_map *map);

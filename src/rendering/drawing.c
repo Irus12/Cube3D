@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 13:22:00 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/11 15:42:21 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:25:57 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static void	param_setup(t_point *start, t_point *end,
 /*
 	use the bressenham algorithm to draw a line
 */
-void	draw_line(t_data *data, t_point start, t_point end)
+void	draw_line(t_data *data, t_point start, t_point end, int color)
 {
 	t_point	c;
 	t_point	sign;
@@ -69,7 +69,7 @@ void	draw_line(t_data *data, t_point start, t_point end)
 	c = start;
 	while (c.x != end.x || c.y != end.y)
 	{
-		draw_pixel(data, c, 0xFFFF);
+		draw_pixel(data, c, color);
 		tmp = line * 2;
 		if (tmp > -delta.y)
 		{

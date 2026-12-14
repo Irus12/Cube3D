@@ -6,12 +6,13 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 16:50:07 by nschilli          #+#    #+#             */
-/*   Updated: 2026/11/23 16:46:45 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:27:23 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "include/cube.h"
 
+//TODO REMOVE
 void one_ray_test(t_data *data)
 {
 	t_game *gamestate = data->game;
@@ -33,7 +34,7 @@ void	render_player(t_data *data)
 
 	player = &data->game->player;
 	draw_circle(data, player->position, 6, 0xFFFFFF);
-	draw_line(data, player->position, player->direction);
+	draw_line(data, player->position, player->direction, 0xFFFF);
 	draw_circle(data, player->direction, 3, 0xFF0000);
 	one_ray_test(data);
 }

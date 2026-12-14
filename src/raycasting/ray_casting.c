@@ -6,41 +6,94 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 01:16:03 by nschilli          #+#    #+#             */
-/*   Updated: 2026/12/07 19:08:42 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:19:15 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
 
-void draw_wall(t_ray *rays)
+#define BLUE 0x0000FF
+#define SKY_COLOR 0x87CEEB
+#define FLOOR_COLOR 0x444444
+
+void draw_wall(t_data *data, t_ray *rays)
 {
-	
+    int     i;
+    int     x;
+    int     col_w;
+    int     wall_h;
+    int     start;
+    int     end;
+    double  dist;
+    double  ray_angle;
+
+    col_w = WIDTH / RAYS_NBR;
+    if (col_w < 1)
+        col_w = 1;
+    i = 0;
+    while (i < RAYS_NBR)
+    {
+        ray_angle = (i * (M_PI / 3) / RAYS_NBR) - (M_PI / 6);
+        dist = rays[i].length * cos(ray_angle);
+        if (dist < 0.0001)
+            dist = 0.0001;
+        wall_h = (int)(HEIGHT / dist);
+        start = (HEIGHT - wall_h) / 2;
+        end = start + wall_h;
+        if (start < 0)
+            start = 0;
+        if (end > HEIGHT)
+            end = HEIGHT;
+        x = i * col_w;
+        while (x < (i + 1) * col_w)
+        {
+            draw_line(data, new_point(x, 0), new_point(x, start), SKY_COLOR);
+            draw_line(data, new_point(x, start), new_point(x, end), BLUE);
+            draw_line(data, new_point(x, end), new_point(x, HEIGHT - 1), FLOOR_COLOR);
+            x++;
+        }
+        i++;
+    }
 }
 
-void raycasting(t_game *gamestate)
+int	raycasting(t_game *gamestate, t_data *data)
 {
-	t_player ply;
-	t_ray	*rays;
-	int		i;
+	t_player	ply;
+	t_ray		*rays;
+	int			i;
 	double		angle_shift;
-	double		newX;
-	double		newY;
+	//double		newX;
+	//double		newY;
+	char	*rows[] = {
+	"111111",
+	"100001",
+	"101001",
+	"100001",
+	"111111",
+	NULL
+};
+	gamestate->map.map = rows;
 
 	ply = gamestate->player;
-	rays = malloc(sizeof(t_ray) * RAYS_NBR + 1);
+	rays = malloc(sizeof(t_ray) * RAYS_NBR);
+	if (!rays)
+		return (-1);
 	i = 0;
 	angle_shift = (M_PI / 3) /  RAYS_NBR;
-	int r = 100;
-	//remplie le tableau de ray et le passe à draw_wall
+	//int r = 100;
 	while(i < RAYS_NBR)
 	{
-		newX = (ply.position.x + (r * cos(ply.angle + angle_shift * i)));
-		newY = (ply.position.y + (r * sin(ply.angle + angle_shift * i)));
-		rays[i] = dda(ply.position, new_point(newX, newY), gamestate->map.map);
-		i++;
+	double ray_angle = ply.angle - (M_PI / 6) + angle_shift * i;
+
+	//newX = ply.position.x + (r * cos(ray_angle));
+	//newY = ply.position.y + (r * sin(ray_angle));
+	//rays[i] = dda(ply.position, new_point(newX, newY), gamestate->map.map);
+	rays[i] = dda(ply.position, new_point(cos(ray_angle), sin(ray_angle)), gamestate->map.map);
+	i++;
 	}
-	draw_wall(rays);
+	draw_wall(data, rays);
 	free(rays);
+	return (0);
 }
 
 /**
@@ -48,7 +101,7 @@ void raycasting(t_game *gamestate)
  * 
  * @param p1 
  * @param p2 
- * @return t_point 
+ * @return t_point
  */
 t_point	hit_wall_pos(t_point p1, t_point p2)
 {
