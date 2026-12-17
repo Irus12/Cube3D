@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 01:16:03 by nschilli          #+#    #+#             */
-/*   Updated: 2026/12/14 18:19:15 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:03:03 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ int	raycasting(t_game *gamestate, t_data *data)
 	i++;
 	}
 	draw_wall(data, rays);
+	multiple_ray_test(data, rays);
 	free(rays);
 	return (0);
 }

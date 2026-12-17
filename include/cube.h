@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 16:22:06 by nschilli          #+#    #+#             */
-/*   Updated: 2026/12/14 17:44:37 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:38:43 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@
 # define WEST		2
 # define EAST		3
 
-# define RAYS_NBR	90
+# define RAYS_NBR	200
 # define VERTICAL_LINE	300
 
 typedef struct s_point
@@ -160,6 +160,8 @@ typedef struct s_dda
 
 /* TODO REMOVE */
 int collision_test(t_point pos);
+void multiple_ray_test(t_data *data, t_ray *rays);
+
 
 /* PLAYER */
 void	player_init(t_player *player);

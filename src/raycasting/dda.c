@@ -6,7 +6,7 @@
 /*   By: nschilli <marvin@42lausanne.ch>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:35:39 by nschilli          #+#    #+#             */
-/*   Updated: 2026/12/14 17:53:45 by nschilli         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:56:34 by nschilli         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ t_ray	dda(t_point player_pos, t_point ray_dir, char **map)
 		{
 		dda.side_dist.x += dda.delta_dist.x;
 		dda.map_x += dda.step.x;
+		side = 0;
 		}
 		else
 		{
